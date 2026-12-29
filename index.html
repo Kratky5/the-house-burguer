@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The House Burguer — Delivery Siqueira Campos / PR</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBg: '#090706',
+            brandCard: '#14100E',
+            brandTelha: '#A62B1F',
+            brandGold: '#E09F3E',
+            brandCream: '#F7EFE4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090706;
+      color: #F7EFE4;
+      overflow-x: hidden;
+    }
+
+    /* Grão bem sutil apenas para manter textura editorial sem atrapalhar fotos */
+    .subtle-grain::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0.018;
+      background-image: radial-gradient(#fff 1px, transparent 0);
+      background-size: 4px 4px;
+    }
+
+    .poster-img {
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .poster-section:hover .poster-img {
+      transform: scale(1.03);
+    }
+
+    /* Gaveta do carrinho */
+    #cartDrawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cartBackdrop {
+      transition: opacity 0.3s ease;
+    }
+
+    /* Toast */
+    #toast {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090706; }
+    ::-webkit-scrollbar-thumb { background: #2d231d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E09F3E; }
+
+    /* Animação discreta ao filtrar cardápio */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-card-anim {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Efeito de fundo atmosférico para o cardápio para baixo */
+    .ambient-section-bg {
+      position: relative;
+      background-color: #090706;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(224, 159, 62, 0.085) 0%, transparent 42%),
+        radial-gradient(circle at 88% 35%, rgba(166, 43, 31, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 82%, rgba(224, 159, 62, 0.06) 0%, transparent 48%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    /* Luz quente sutil que pulsa suavemente */
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.06); }
+    }
+    .ember-glow {
+      animation: emberPulse 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Partículas / brasas subindo suavemente */
+    @keyframes floatEmber {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.4; }
+      100% { transform: translateY(-220px) translateX(18px) scale(1.1); opacity: 0; }
+    }
+    .ember-dot {
+      position: absolute;
+      border-radius: 999px;
+      background: #E09F3E;
+      box-shadow: 0 0 10px rgba(224, 159, 62, 0.8);
+      pointer-events: none;
+      animation: floatEmber linear infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased subtle-grain selection:bg-brandGold selection:text-black pb-20 md:pb-0">
+
+  <!-- CABEÇALHO CLEAN E COMERCIAL -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 bg-gradient-to-b from-black/90 via-black/60 to-transparent backdrop-blur-[2px]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#capa" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-black/80 border border-brandGold/70 flex items-center justify-center shadow-lg">
+          <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 30C12 18 21 10 32 10C43 10 52 18 52 30H12Z" fill="#E09F3E" fill-opacity="0.3" stroke="#E09F3E" />
+            <line x1="10" y1="36" x2="54" y2="36" stroke="#F7EFE4" stroke-width="3" />
+            <path d="M14 42H50C50 47 46 50 42 50H22C18 50 14 47 14 42Z" fill="#E09F3E" fill-opacity="0.3" stroke="#E09F3E" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <p class="font-display text-sm sm:text-base font-bold tracking-[0.22em] text-white group-hover:text-brandGold transition">THE HOUSE</p>
+          <p class="text-[9px] uppercase tracking-[0.3em] text-brandGold mt-0.5">Artesanal Burguer</p>
+        </div>
+      </a>
+
+      <!-- Links desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-300">
+        <a href="#cardapio" class="hover:text-brandGold transition">Cardápio</a>
+        <a href="#diferenciais" class="hover:text-brandGold transition">Diferenciais</a>
+        <a href="#avaliacoes" class="hover:text-brandGold transition">Avaliações</a>
+        <a href="#entrega" class="hover:text-brandGold transition">Entrega</a>
+      </nav>
+
+      <!-- Botão do Carrinho -->
+      <button type="button" onclick="toggleCart(true)" class="flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-brandGold hover:bg-[#f0b454] text-black text-xs font-extrabold uppercase tracking-[0.14em] shadow-xl transition active:scale-95">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Sacola</span>
+        <span id="headerCartCount" class="px-2 py-0.5 rounded-full bg-black text-brandGold text-[11px] font-bold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. CAPA CINEMATOGRÁFICA -->
+    <section id="capa" class="poster-section relative min-h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden pt-24 pb-12 px-4 sm:px-8">
+      <!-- Imagem de fundo cinematográfica bem visível -->
+      <img
+        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/14100E/E09F3E?text=THE+HOUSE+BURGUER'"
+        alt="Hambúrguer artesanal The House Burguer"
+        class="poster-img absolute inset-0 w-full h-full object-cover object-center opacity-90"
+      />
+      <div class="absolute inset-0 bg-black/35 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#090706] pointer-events-none"></div>
+
+      <!-- Conteúdo perfeitamente centralizado -->
+      <div class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center">
+        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.38em] text-brandGold mb-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Hamburgueria Artesanal</p>
+        <h1 class="font-display text-[17vw] sm:text-[13vw] lg:text-[10.5vw] font-bold uppercase leading-[0.84] tracking-[-0.02em] text-brandCream drop-shadow-[0_12px_35px_rgba(0,0,0,0.95)]">
+          THE HOUSE
+        </h1>
+        <p class="font-display text-[5.5vw] sm:text-[3.6vw] lg:text-[2.6vw] font-semibold uppercase tracking-[0.42em] text-brandGold mt-2 pl-[0.42em] drop-shadow-[0_8px_25px_rgba(0,0,0,0.95)]">
+          BURGUER
+        </p>
+        <p class="text-white text-sm sm:text-base mt-6 max-w-lg mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] font-medium">
+          Smash e tradicional preparados na hora, cheddar cremoso e muito sabor. Monte seu pedido e envie direto pro WhatsApp.
+        </p>
+
+        <!-- CTAs da Capa -->
+        <div class="mt-8 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#cardapio" class="w-full sm:w-auto text-center px-8 py-3.5 rounded-full bg-brandGold hover:bg-[#f0b454] text-black text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] shadow-2xl transition active:scale-95">
+            Ver Cardápio e Pedir
+          </a>
+          <button type="button" onclick="openDirectWhatsApp()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-black/70 hover:bg-black border border-white/25 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.16em] transition">
+            WhatsApp (43) 99664-1626
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRAPPER COM EFEITO DE FUNDO DO CARDÁPIO PARA BAIXO -->
+    <div class="ambient-section-bg overflow-hidden">
+      <!-- Brilhos suaves flutuantes atrás do cardápio -->
+      <div class="ember-glow absolute top-24 -left-32 w-[360px] h-[360px] sm:w-[420px] sm:h-[420px] rounded-full bg-brandGold/15 blur-[130px]"></div>
+      <div class="ember-glow absolute top-[45%] -right-32 w-[380px] h-[380px] sm:w-[460px] sm:h-[460px] rounded-full bg-brandTelha/20 blur-[140px]" style="animation-delay: 2.5s"></div>
+
+      <!-- Brasas discretas se movendo no fundo -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <span class="ember-dot w-1.5 h-1.5 left-[10%] bottom-[15%]" style="animation-duration: 9s; animation-delay: 0s;"></span>
+        <span class="ember-dot w-1 h-1 left-[28%] bottom-[5%]" style="animation-duration: 12s; animation-delay: 2s;"></span>
+        <span class="ember-dot w-2 h-2 left-[52%] bottom-[10%]" style="animation-duration: 11s; animation-delay: 4s; background:#A62B1F;"></span>
+        <span class="ember-dot w-1.5 h-1.5 left-[75%] bottom-[8%]" style="animation-duration: 10s; animation-delay: 1s;"></span>
+        <span class="ember-dot w-1 h-1 left-[90%] bottom-[20%]" style="animation-duration: 13s; animation-delay: 3s;"></span>
+        <span class="ember-dot w-1.5 h-1.5 left-[40%] top-[40%]" style="animation-duration: 14s; animation-delay: 5s;"></span>
+        <span class="ember-dot w-1 h-1 left-[82%] top-[55%]" style="animation-duration: 11s; animation-delay: 2.5s; background:#A62B1F;"></span>
+      </div>
+
+      <!-- 2. CARDÁPIO COMPLETO COM FOTOS EM TODOS OS ITENS -->
+      <section id="cardapio" class="relative z-10 py-14 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div>
+            <p class="font-display text-xs font-bold uppercase tracking-[0.35em] text-brandGold mb-2">Escolha o seu</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Cardápio</h2>
+            <p class="text-neutral-400 text-sm mt-3 max-w-xl">
+              Adicione hambúrgueres, porções, extras e bebidas na sacola. Ao finalizar, o pedido já vai montado e somado para o nosso WhatsApp.
+            </p>
+          </div>
+
+          <!-- Filtros por categoria -->
+          <div id="categoryTabs" class="flex flex-wrap gap-2">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+
+        <!-- Grade de Produtos -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+
+      <!-- 3. A EXPERIÊNCIA THE HOUSE -->
+      <section id="diferenciais" class="relative z-10 py-16 sm:py-20 px-4 sm:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+          <div class="mb-10">
+            <p class="font-display text-xs font-bold uppercase tracking-[0.35em] text-brandGold mb-2">Por que pedir aqui</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">A Experiência The House</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-6 rounded-2xl bg-brandCard border border-white/10">
+              <svg class="w-7 h-7 text-brandGold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <h3 class="font-display text-xl font-bold uppercase text-brandCream">Blend na Chapa</h3>
+              <p class="text-neutral-400 text-sm mt-2">Smash 70g com borda crocante ou tradicional 140g suculento.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-brandCard border border-white/10">
+              <svg class="w-7 h-7 text-brandGold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              <h3 class="font-display text-xl font-bold uppercase text-brandCream">Cheddar Cremoso</h3>
+              <p class="text-neutral-400 text-sm mt-2">Derretido na hora cobrindo cada camada com generosidade.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-brandCard border border-white/10">
+              <svg class="w-7 h-7 text-brandGold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <h3 class="font-display text-xl font-bold uppercase text-brandCream">Feito no Pedido</h3>
+              <p class="text-neutral-400 text-sm mt-2">Nada fica esperando pronto: sai direto da chapa para você.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-brandCard border border-white/10">
+              <svg class="w-7 h-7 text-brandGold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <h3 class="font-display text-xl font-bold uppercase text-brandCream">Direto no WhatsApp</h3>
+              <p class="text-neutral-400 text-sm mt-2">Sem taxa de aplicativo e com atendimento rápido da casa.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. AVALIAÇÕES -->
+      <section id="avaliacoes" class="relative z-10 py-16 sm:py-20 px-4 sm:px-8 border-t border-white/10 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-display text-xs font-bold uppercase tracking-[0.35em] text-brandGold mb-2">Google Reviews</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Avaliações</h2>
+          </div>
+
+          <a
+            href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x645f86b4358e414f:0x862161c37c6ff899?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-brandGold/40 text-brandGold text-[11px] font-bold uppercase tracking-[0.18em] transition w-full sm:w-fit"
+          >
+            Ver todas no Google Maps
+          </a>
+        </div>
+
+        <div class="p-6 sm:p-10 rounded-2xl bg-brandCard border border-brandGold/30 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+            <div class="w-20 h-20 rounded-2xl bg-black/60 border border-brandGold/40 flex flex-col items-center justify-center shrink-0">
+              <span class="font-display text-4xl font-bold text-white leading-none">5,0</span>
+              <span class="text-brandGold text-xs tracking-widest mt-1">★★★★★</span>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Nota máxima no Google</p>
+              <p class="text-neutral-300 text-sm mt-1">Avaliações reais de clientes em Siqueira Campos / PR.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+            <a
+              href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x645f86b4358e414f:0x862161c37c6ff899?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto text-center px-7 py-3.5 rounded-full bg-brandGold hover:bg-[#f0b454] text-black text-xs font-extrabold uppercase tracking-[0.16em] shadow-xl transition active:scale-95"
+            >
+              Ler avaliações reais
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+          <article class="p-6 rounded-2xl bg-brandCard border border-white/10 flex flex-col justify-between">
+            <div>
+              <p class="text-brandGold text-sm tracking-widest mb-3">★★★★★</p>
+              <p class="text-neutral-200 text-sm leading-relaxed">“Muito bom eu comi umas 100 vezes e é bom”</p>
+            </div>
+            <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 mt-5">— Francisco Kratky</p>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-brandCard border border-white/10 flex flex-col justify-between">
+            <div>
+              <p class="text-brandGold text-sm tracking-widest mb-3">★★★★★</p>
+              <p class="text-neutral-200 text-sm leading-relaxed">“Excelente hambúrguer e batatas fritas, feitos com materiais de qualidade, recomendo”</p>
+            </div>
+            <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 mt-5">— Nicollas Germano Kratky</p>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-brandCard border border-white/10 flex flex-col justify-between">
+            <div>
+              <p class="text-brandGold text-sm tracking-widest mb-3">★★★★★</p>
+              <p class="text-neutral-200 text-sm leading-relaxed">“Atendimento excelente e lanche delicioso!”</p>
+            </div>
+            <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 mt-5">— Jessica Dos Santos de Paula</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4.5. ONDE ESTAMOS (MAPA ESCURO + RETIRADA VS DELIVERY) -->
+      <section id="onde-estamos" class="relative z-10 py-14 sm:py-20 px-4 sm:px-8 border-t border-white/10 max-w-7xl mx-auto">
+        <div class="mb-8">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.35em] text-brandGold mb-2">Localização</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Onde Estamos</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <!-- Mapa escuro compacto -->
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-brandCard min-h-[260px] shadow-xl">
+            <iframe
+              title="Mapa The House Burguer - R. Minas Gerais, 433"
+              src="https://www.google.com/maps?q=R.+Minas+Gerais,+433,+Siqueira+Campos+-+PR&output=embed"
+              class="w-full h-full min-h-[260px] border-0"
+              style="filter: grayscale(100%) invert(92%) contrast(90%);"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <!-- Informações de Endereço, Retirada e Delivery -->
+          <div class="flex flex-col justify-between gap-4">
+            <div class="p-6 rounded-2xl bg-brandCard border border-white/10 space-y-2">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-brandGold font-bold">Endereço Oficial</p>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-white uppercase">R. Minas Gerais, 433</p>
+              <p class="text-sm text-neutral-400">Siqueira Campos — PR • 84940-000</p>
+              <p class="text-xs text-neutral-300 pt-1">Aberto <strong class="text-white">todos os dias, das 19h às 23h</strong>.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Retirada no Balcão com pin vermelho -->
+              <div class="p-5 rounded-2xl bg-brandCard border border-brandTelha/50">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brandTelha/20 text-brandTelha">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                  </span>
+                  <p class="text-[11px] uppercase tracking-widest text-brandTelha font-bold">Retirada no Balcão</p>
+                </div>
+                <p class="font-display text-2xl font-bold text-white">Grátis</p>
+                <p class="text-xs text-neutral-400 mt-1">Retire direto na R. Minas Gerais, 433</p>
+              </div>
+
+              <!-- Delivery -->
+              <div class="p-5 rounded-2xl bg-brandCard border border-white/10">
+                <p class="text-[11px] uppercase tracking-widest text-brandGold font-bold mb-1">Delivery Urbano</p>
+                <p class="font-display text-2xl font-bold text-white">R$ 5,00</p>
+                <p class="text-xs text-neutral-400 mt-1">Entrega rápida em toda a cidade</p>
+              </div>
+            </div>
+
+            <a
+              href="https://share.google/IR94kV5HNVa0VXM1f"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-brandGold/40 text-brandGold text-xs font-bold uppercase tracking-[0.18em] transition"
+            >
+              Ver localização no Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INFORMAÇÕES DE ENTREGA E FECHAMENTO -->
+      <section id="entrega" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-white/10 bg-[#060403]/85 backdrop-blur-[2px] text-center">
+        <div class="max-w-4xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-[0.35em] text-brandGold mb-3">Delivery — Siqueira Campos / PR</p>
+          <h2 class="font-display text-5xl sm:text-7xl font-bold uppercase leading-[0.88] text-white">
+            FEITO PRA <span class="text-brandTelha">DEVORAR.</span>
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 text-left">
+            <div class="p-5 rounded-2xl bg-brandCard border border-white/10">
+              <p class="text-[11px] uppercase tracking-widest text-brandGold font-bold">Taxa de Entrega</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">R$ 5,00</p>
+              <p class="text-xs text-neutral-400 mt-1">Para todo o perímetro urbano</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brandCard border border-white/10">
+              <p class="text-[11px] uppercase tracking-widest text-brandGold font-bold">WhatsApp</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">(43) 99664-1626</p>
+              <p class="text-xs text-neutral-400 mt-1">Pedidos direto sem taxa de app</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brandCard border border-white/10">
+              <p class="text-[11px] uppercase tracking-widest text-brandGold font-bold">Atendimento</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">Todos os dias</p>
+              <p class="text-xs text-neutral-400 mt-1">Das 19h às 23h</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="toggleCart(true)" class="mt-10 px-9 py-4 rounded-full bg-gradient-to-r from-brandTelha to-[#c43425] hover:brightness-110 text-white text-sm font-bold uppercase tracking-[0.2em] border border-brandGold/40 shadow-2xl transition active:scale-95">
+            Revisar Sacola e Pedir Agora
+          </button>
+
+          <div class="mt-14 pt-8 border-t border-white/10 flex flex-col items-center gap-2">
+            <div class="w-10 h-10 rounded-full bg-black/80 border border-brandGold/70 flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 30C12 18 21 10 32 10C43 10 52 18 52 30H12Z" fill="#E09F3E" fill-opacity="0.3" stroke="#E09F3E" />
+                <line x1="10" y1="36" x2="54" y2="36" stroke="#F7EFE4" stroke-width="3" />
+                <path d="M14 42H50C50 47 46 50 42 50H22C18 50 14 47 14 42Z" fill="#E09F3E" fill-opacity="0.3" stroke="#E09F3E" />
+              </svg>
+            </div>
+            <p class="font-display text-sm font-bold tracking-[0.25em] text-white uppercase mt-1">THE HOUSE BURGUER</p>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-neutral-500">© 2026 The House Burguer — Artesanal Burguer • Siqueira Campos / PR</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- BARRA FIXA INFERIOR NO CELULAR -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden p-3 bg-black/90 backdrop-blur-md border-t border-brandGold/30">
+    <button type="button" onclick="toggleCart(true)" class="w-full py-3.5 px-5 rounded-full bg-brandGold text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-between shadow-2xl active:scale-[0.99] transition">
+      <span class="flex items-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Ver Sacola (<span id="mobileCartCount">0</span>)
+      </span>
+      <span id="mobileCartTotal">R$ 0,00</span>
+    </button>
+  </div>
+
+  <!-- FUNDO ESCURO DO CARRINHO -->
+  <div id="cartBackdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none"></div>
+
+  <!-- GAVETA DO CARRINHO / SACOLA -->
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#110D0B] border-l border-brandGold/30 shadow-2xl translate-x-full flex flex-col">
+    <!-- Cabeçalho do Carrinho -->
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-2xl font-bold uppercase text-white">Sua Sacola</h3>
+        <p class="text-xs text-neutral-400">Revise seu pedido antes de enviar</p>
+      </div>
+      <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition">✕</button>
+    </div>
+
+    <!-- Lista de Itens -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Renderizado via JS -->
+    </div>
+
+    <!-- Rodapé / Resumo do Pedido -->
+    <div class="p-5 border-t border-white/10 bg-[#0B0807] space-y-4">
+      <!-- Tipo de entrega -->
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnDelivery" type="button" onclick="setDeliveryMode('delivery')" class="py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider border border-brandGold bg-brandGold/15 text-brandGold transition">
+          Entrega (+R$ 5)
+        </button>
+        <button id="btnPickup" type="button" onclick="setDeliveryMode('pickup')" class="py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider border border-white/15 bg-white/5 text-neutral-300 transition">
+          Retirar (Grátis)
+        </button>
+      </div>
+
+      <!-- Nome e endereço -->
+      <div class="space-y-2">
+        <input id="customerName" type="text" placeholder="Seu nome *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-brandGold" />
+        <input id="customerAddress" type="text" placeholder="Endereço e bairro (obrigatório para entrega) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-brandGold" />
+        <input id="orderNotes" type="text" placeholder="Observações (ex.: sem picles, troco p/ R$ 50)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-brandGold" />
+        <select id="paymentMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1411] border border-white/15 text-sm text-white focus:outline-none focus:border-brandGold">
+          <option value="Pix">Pagamento: Pix</option>
+          <option value="Cartão de Crédito/Débito">Pagamento: Cartão</option>
+          <option value="Dinheiro">Pagamento: Dinheiro</option>
+        </select>
+        <p id="cartErrorMsg" class="hidden text-xs font-semibold text-red-400 bg-red-950/50 border border-red-500/30 rounded-xl px-3 py-2"></p>
+      </div>
+
+      <!-- Totais -->
+      <div class="space-y-1 text-sm border-t border-white/10 pt-3">
+        <div class="flex justify-between text-neutral-400">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-neutral-400">
+          <span>Taxa de Entrega</span>
+          <span id="cartDeliveryFee">R$ 5,00</span>
+        </div>
+        <div class="flex justify-between text-lg font-bold text-white pt-1">
+          <span>Total</span>
+          <span id="cartTotal" class="text-brandGold">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="openConfirmModal()" class="w-full py-3.5 rounded-full bg-brandGold hover:bg-[#f0b454] text-black font-extrabold text-xs uppercase tracking-[0.18em] shadow-xl transition active:scale-95">
+        Enviar Pedido no WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE CONFIRMAÇÃO VISUAL ANTES DE ABRIR O WHATSAPP -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#14100E] border border-brandGold/50 p-6 shadow-2xl space-y-4">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-brandGold">Quase lá</p>
+        <h3 class="font-display text-3xl font-bold uppercase text-white mt-0.5">Confirmar Pedido</h3>
+      </div>
+      <div id="confirmSummary" class="text-sm text-neutral-200 bg-black/40 border border-white/10 rounded-xl p-4 space-y-1.5 max-h-64 overflow-y-auto"></div>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" onclick="closeConfirmModal()" class="py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider transition">
+          Voltar
+        </button>
+        <button type="button" onclick="confirmAndOpenWhatsApp()" class="py-3 rounded-full bg-brandGold hover:bg-[#f0b454] text-black text-xs font-extrabold uppercase tracking-wider shadow-lg transition">
+          Abrir WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-[#1C1511] border border-brandGold/60 text-brandCream text-xs font-semibold shadow-2xl">
+    Item adicionado!
+  </div>
+
+  <script>
+    const WHATSAPP_PHONE = '5543996641626';
+    const DELIVERY_FEE = 5.00;
+
+    // Cardápio oficial com fotos em 100% dos itens (inclusive Extras)
+    const MENU_ITEMS = [
+      // SMASH BURGUER
+      { id: 'x-burguer', category: 'Smash Burguer', name: 'X-Burguer', price: 21.00, desc: 'Pão, 2 smash 70gr, queijo cheddar e maionese da casa.', image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80' },
+      { id: 'the-classic', category: 'Smash Burguer', name: 'The Classic', price: 23.00, desc: 'Pão, 2 smash 70gr, queijo cheddar, picles, cebola roxa, catchup, maionese e mostarda.', image: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=80' },
+      { id: 'green-salad', category: 'Smash Burguer', name: 'Green Salad', price: 23.00, desc: 'Pão, 2 smash 70gr, queijo cheddar, alface, tomate, cebola roxa e maionese da casa.', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80' },
+      { id: 'king-bacon', category: 'Smash Burguer', name: 'King Bacon', price: 27.00, desc: 'Pão, 2 smash 70gr, queijo cheddar, bacon, picles e maionese da casa.', badge: 'Mais Pedido', image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=80' },
+      { id: 'armagedom', category: 'Smash Burguer', name: 'Armagedom', price: 38.00, desc: 'Pão, 4 smash 70gr, 2x queijo cheddar, 2x bacon, onion rings, ovo, molho barbecue e maionese da casa.', badge: 'Destaque', image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80' },
+      { id: 'deluxe', category: 'Smash Burguer', name: 'Deluxe', price: 24.00, desc: 'Pão, 2 smash 70gr, queijo cheddar, cebola caramelizada e molho especial da casa.', image: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=900&q=80' },
+      { id: 'fire-crunch', category: 'Smash Burguer', name: 'Fire Crunch', price: 27.00, desc: 'Pão, 2 smash 70gr, queijo cheddar, bacon, doritos, maionese da casa e geleia de pimenta artesanal.', badge: 'Especial', image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80' },
+
+      // TRADICIONAL BURGUER
+      { id: 'house-burguer', category: 'Tradicional Burguer', name: 'House Burguer', price: 21.00, desc: 'Pão, hambúrguer 140g, queijo cheddar e maionese da casa.', image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=900&q=80' },
+      { id: 'house-salad', category: 'Tradicional Burguer', name: 'House Salad', price: 23.00, desc: 'Pão, hambúrguer 140g, queijo cheddar, alface, tomate, cebola roxa e maionese da casa.', image: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=900&q=80' },
+      { id: 'house-bacon', category: 'Tradicional Burguer', name: 'House Bacon', price: 27.00, desc: 'Pão, hambúrguer 140g, queijo cheddar, bacon, picles e maionese da casa.', image: 'https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6?auto=format&fit=crop&w=900&q=80' },
+      { id: 'classic-house', category: 'Tradicional Burguer', name: 'Classic House', price: 23.00, desc: 'Pão, hambúrguer 140g, queijo cheddar, picles, cebola roxa, catchup, maionese e mostarda.', image: 'https://images.unsplash.com/photo-1582196016295-f8c8bd4b3a99?auto=format&fit=crop&w=900&q=80' },
+      { id: 'house-salad-bacon', category: 'Tradicional Burguer', name: 'House Salad Bacon', price: 30.00, desc: 'Pão, hambúrguer 140g, queijo cheddar, bacon, alface, tomate, cebola roxa e maionese da casa.', badge: 'Completo', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80' },
+      { id: 'mini-hero-kids', category: 'Tradicional Burguer', name: 'Mini Hero-Kids', price: 18.00, desc: 'Pão, hambúrguer 70g, queijo cheddar, maionese da casa + 70g de batata frita.', badge: 'Kids', image: 'https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=900&q=80' },
+      { id: 'crocante-house', category: 'Tradicional Burguer', name: 'Crocante House', price: 27.00, desc: 'Pão, hambúrguer 140g, queijo cheddar, bacon, doritos, maionese da casa e geleia de pimenta artesanal.', image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80' },
+
+      // PORÇÕES
+      { id: 'batata-120', category: 'Porções', name: 'Batata 120gr', price: 7.00, desc: 'Porção individual de batata frita crocante.', image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=900&q=80' },
+      { id: 'batata-300', category: 'Porções', name: 'Batata 300gr', price: 17.00, desc: 'Porção grande de batata frita sequinha e crocante.', image: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=80' },
+      { id: 'batata-cheddar-120', category: 'Porções', name: 'Batata + Cheddar + Bacon 120gr', price: 15.00, desc: 'Batata frita 120gr coberta com cheddar cremoso e bacon.', image: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=900&q=80' },
+      { id: 'batata-cheddar-300', category: 'Porções', name: 'Batata + Cheddar + Bacon 300gr', price: 25.00, desc: 'Porção grande 300gr com muito cheddar cremoso e bacon crocante.', badge: 'Top Venda', image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80' },
+      { id: 'onion-rings-10', category: 'Porções', name: 'Onion Rings (10 un)', price: 18.00, desc: '10 anéis de cebola empanados e douradinhos.', image: 'https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=80' },
+
+      // EXTRAS
+      { id: 'extra-queijo', category: 'Extras', name: '+ Queijo', price: 4.00, desc: 'Adicional de queijo cheddar para o seu lanche.', image: 'https://images.unsplash.com/photo-1618164435735-413d3b066c9a?auto=format&fit=crop&w=900&q=80' },
+      { id: 'extra-bacon', category: 'Extras', name: '+ Bacon', price: 4.00, desc: 'Adicional de bacon crocante defumado.', image: 'https://images.unsplash.com/photo-1606851094655-b2593a9af63f?auto=format&fit=crop&w=900&q=80' },
+      { id: 'extra-carne', category: 'Extras', name: '+ Carne', price: 8.00, desc: 'Adicional de hambúrguer artesanal.', image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80' },
+      { id: 'extra-doritos', category: 'Extras', name: '+ Doritos', price: 4.00, desc: 'Adicional crocante de Doritos.', image: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=900&q=80' },
+      { id: 'extra-salada', category: 'Extras', name: '+ Salada', price: 3.00, desc: 'Adicional de alface, tomate e cebola roxa.', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80' },
+      { id: 'extra-picles', category: 'Extras', name: '+ Picles', price: 3.00, desc: 'Adicional de picles.', image: 'https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=900&q=80' },
+
+      // BEBIDAS
+      { id: 'refri-lata', category: 'Bebidas', name: 'Refri Lata', price: 6.00, desc: 'Coca-Cola, Coca-Cola Zero ou Guaraná.', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=80' },
+      { id: 'refri-600', category: 'Bebidas', name: 'Refri 600ml', price: 10.00, desc: 'Coca-Cola ou Coca-Cola Zero.', image: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=80' },
+      { id: 'refri-2lt', category: 'Bebidas', name: 'Refri 2 Litros', price: 16.00, desc: 'Coca-Cola, Coca-Cola Zero ou Guaraná.', image: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=900&q=80' },
+    ];
+
+    const CATEGORIES = ['Todos', 'Smash Burguer', 'Tradicional Burguer', 'Porções', 'Extras', 'Bebidas'];
+    let activeCategory = 'Todos';
+    let cart = [];
+    let deliveryMode = 'delivery'; // 'delivery' | 'pickup'
+    let pendingWhatsAppText = '';
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition ${
+              isActive
+                ? 'bg-brandGold text-black border-brandGold shadow-lg'
+                : 'bg-brandCard text-neutral-300 border-white/15 hover:border-brandGold/60'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = activeCategory === 'Todos'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter((item) => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map((item, idx) => `
+        <article class="menu-card-anim flex flex-col justify-between rounded-2xl bg-brandCard border border-white/10 hover:border-brandGold/45 transition group overflow-hidden" style="animation-delay: ${Math.min(idx * 30, 240)}ms">
+          <div class="relative h-44 w-full overflow-hidden bg-black">
+            <img
+              src="${item.image}"
+              onerror="this.src='https://placehold.co/900x520/14100E/E09F3E?text=THE+HOUSE'"
+              alt="${item.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#14100E] via-transparent to-black/20"></div>
+            ${item.badge ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brandTelha/95 text-white text-[10px] font-bold uppercase tracking-wider shadow-lg">${item.badge}</span>` : ''}
+          </div>
+          <div class="p-5 flex-1">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brandGold/90">${item.category}</span>
+              <h3 class="font-display text-2xl font-bold uppercase text-white group-hover:text-brandGold transition leading-tight mt-0.5">${item.name}</h3>
+            </div>
+            <p class="text-neutral-400 text-sm mt-2.5 leading-relaxed">${item.desc}</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-t border-white/10 bg-black/25">
+            <span class="font-display text-2xl font-bold text-brandCream">${formatBRL(item.price)}</span>
+            <button
+              type="button"
+              onclick="addToCart('${item.id}')"
+              class="px-4 py-2.5 rounded-full bg-brandGold hover:bg-[#f0b454] text-black text-xs font-extrabold uppercase tracking-wider shadow-lg transition active:scale-95"
+            >
+              Adicionar à sacola
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(itemId) {
+      const product = MENU_ITEMS.find((i) => i.id === itemId);
+      if (!product) return;
+      const existing = cart.find((i) => i.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`${product.name} adicionado!`);
+    }
+
+    function changeQty(itemId, delta) {
+      const item = cart.find((i) => i.id === itemId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== itemId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(itemId) {
+      cart = cart.filter((i) => i.id !== itemId);
+      updateCartUI();
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      const btnD = document.getElementById('btnDelivery');
+      const btnP = document.getElementById('btnPickup');
+      const activeCls = ['border-brandGold', 'bg-brandGold/15', 'text-brandGold'];
+      const idleCls = ['border-white/15', 'bg-white/5', 'text-neutral-300'];
+
+      if (mode === 'delivery') {
+        btnD.classList.add(...activeCls); btnD.classList.remove(...idleCls);
+        btnP.classList.add(...idleCls); btnP.classList.remove(...activeCls);
+      } else {
+        btnP.classList.add(...activeCls); btnP.classList.remove(...idleCls);
+        btnD.classList.add(...idleCls); btnD.classList.remove(...activeCls);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const fee = (deliveryMode === 'delivery' && totalItems > 0) ? DELIVERY_FEE : 0;
+      const total = subtotal + fee;
+
+      document.getElementById('headerCartCount').textContent = totalItems;
+      document.getElementById('mobileCartCount').textContent = totalItems;
+      document.getElementById('mobileCartTotal').textContent = formatBRL(total);
+      document.getElementById('cartSubtotal').textContent = formatBRL(subtotal);
+      document.getElementById('cartDeliveryFee').textContent =
+        deliveryMode === 'delivery' ? formatBRL(totalItems > 0 ? DELIVERY_FEE : 0) : 'Grátis';
+      document.getElementById('cartTotal').textContent = formatBRL(total);
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <svg class="w-10 h-10 text-neutral-600 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <p class="font-display text-xl uppercase text-neutral-300">Sua sacola está vazia</p>
+            <p class="text-xs text-neutral-500 mt-1 max-w-[220px]">Escolha seus lanches, porções e bebidas no cardápio.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item) => `
+        <div class="p-3.5 rounded-2xl bg-brandCard border border-white/10 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-semibold text-sm text-white truncate">${item.name}</p>
+            <p class="text-xs text-brandGold font-bold mt-0.5">${formatBRL(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="changeQty('${item.id}', -1)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">−</button>
+            <span class="w-5 text-center text-sm font-bold">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)" class="w-8 h-8 rounded-full bg-brandGold text-black font-bold">+</button>
+            <button type="button" onclick="removeFromCart('${item.id}')" title="Remover item" class="w-8 h-8 rounded-full bg-white/5 hover:bg-red-500/25 text-neutral-400 hover:text-red-300 text-xs font-bold ml-1 transition">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        backdrop.classList.remove('opacity-100');
+      }
+    }
+
+    function openDirectWhatsApp() {
+      const msg = encodeURIComponent('Olá! Quero fazer um pedido na The House Burguer.');
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openConfirmModal() {
+      const errBox = document.getElementById('cartErrorMsg');
+      errBox.classList.add('hidden');
+
+      if (cart.length === 0) {
+        errBox.textContent = 'Adicione pelo menos 1 item na sacola.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+      const payment = document.getElementById('paymentMethod').value;
+
+      if (!name) {
+        errBox.textContent = 'Informe seu nome para continuar.';
+        errBox.classList.remove('hidden');
+        document.getElementById('customerName').focus();
+        return;
+      }
+      if (deliveryMode === 'delivery' && !address) {
+        errBox.textContent = 'Informe o endereço e bairro para entrega (ou selecione Retirar).';
+        errBox.classList.remove('hidden');
+        document.getElementById('customerAddress').focus();
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const fee = deliveryMode === 'delivery' ? DELIVERY_FEE : 0;
+      const total = subtotal + fee;
+
+      const lines = [
+        '*NOVO PEDIDO — THE HOUSE BURGUER*',
+        '--------------------------------',
+        ...cart.map((i) => `${i.qty}x ${i.name} — ${formatBRL(i.price * i.qty)}`),
+        '--------------------------------',
+        `Subtotal: ${formatBRL(subtotal)}`,
+        deliveryMode === 'delivery' ? `Entrega: ${formatBRL(fee)}` : 'Retirada no balcão: Grátis',
+        `*TOTAL: ${formatBRL(total)}*`,
+        `Pagamento: ${payment}`,
+        `Cliente: ${name}`,
+      ];
+      if (deliveryMode === 'delivery') lines.push(`Endereço: ${address}`);
+      if (notes) lines.push(`Observações: ${notes}`);
+      pendingWhatsAppText = lines.join('\n');
+
+      const summary = document.getElementById('confirmSummary');
+      summary.innerHTML = `
+        <p><span class="text-neutral-400">Cliente:</span> <strong class="text-white">${name}</strong></p>
+        <p><span class="text-neutral-400">Recebimento:</span> <strong class="text-white">${deliveryMode === 'delivery' ? `Entrega — ${address}` : 'Retirada no balcão (Grátis)'}</strong></p>
+        <p><span class="text-neutral-400">Pagamento:</span> <strong class="text-white">${payment}</strong></p>
+        ${notes ? `<p><span class="text-neutral-400">Obs.:</span> <strong class="text-white">${notes}</strong></p>` : ''}
+        <div class="border-t border-white/10 pt-2 mt-2 space-y-1">
+          ${cart.map((i) => `<div class="flex justify-between"><span>${i.qty}x ${i.name}</span><span>${formatBRL(i.price * i.qty)}</span></div>`).join('')}
+        </div>
+        <div class="border-t border-white/10 pt-2 mt-2 flex justify-between font-bold text-base">
+          <span>Total</span>
+          <span class="text-brandGold">${formatBRL(total)}</span>
+        </div>
+      `;
+
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmAndOpenWhatsApp() {
+      const msg = encodeURIComponent(pendingWhatsAppText);
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, '_blank', 'noopener,noreferrer');
+      closeConfirmModal();
+      showToast('Abrindo WhatsApp com seu pedido...');
+    }
+
+    // Inicialização
+    renderCategories();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
